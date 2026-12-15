@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Security review process in six steps">
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#34d399"/></marker>
+</defs>
+<rect width="1200" height="675" rx="18" fill="#0c1110"/>
+<rect x="1" y="1" width="1198" height="673" rx="17" fill="none" stroke="#26302d"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="30" font-weight="650" fill="#e7eeea">Homelab security review</text>
+<text x="48" y="96" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" fill="#8d9a95">read-only first · ranked by practical risk · every fix has a rollback</text>
+<g font-family="Inter, 'Segoe UI', system-ui, sans-serif">
+  <g transform="translate(48,170)">
+    <rect width="320" height="150" rx="14" fill="#121816" stroke="#26302d"/>
+    <text x="22" y="40" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#34d399">01</text>
+    <text x="22" y="76" font-size="24" font-weight="600" fill="#e7eeea">Scope</text>
+    <text x="22" y="108" font-size="15" fill="#8d9a95">Only systems I own.</text>
+    <text x="22" y="130" font-size="15" fill="#8d9a95">No third-party services.</text>
+  </g>
+  <g transform="translate(440,170)">
+    <rect width="320" height="150" rx="14" fill="#121816" stroke="#26302d"/>
+    <text x="22" y="40" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#34d399">02</text>
+    <text x="22" y="76" font-size="24" font-weight="600" fill="#e7eeea">Inventory</text>
+    <text x="22" y="108" font-size="15" fill="#8d9a95">Hosts, services, ports.</text>
+    <text x="22" y="130" font-size="15" fill="#8d9a95">Compare live state to docs.</text>
+  </g>
+  <g transform="translate(832,170)">
+    <rect width="320" height="150" rx="14" fill="#121816" stroke="#26302d"/>
+    <text x="22" y="40" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#34d399">03</text>
+    <text x="22" y="76" font-size="24" font-weight="600" fill="#e7eeea">Read-only checks</text>
+    <text x="22" y="108" font-size="15" fill="#8d9a95">Configs, rules, SSH, patches,</text>
+    <text x="22" y="130" font-size="15" fill="#8d9a95">backups. No exploits.</text>
+  </g>
+  <g transform="translate(832,420)">
+    <rect width="320" height="150" rx="14" fill="#121816" stroke="#26302d"/>
+    <text x="22" y="40" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#60a5fa">04</text>
+    <text x="22" y="76" font-size="24" font-weight="600" fill="#e7eeea">Rank by risk</text>
+    <text x="22" y="108" font-size="15" fill="#8d9a95">Exposure × impact.</text>
+    <text x="22" y="130" font-size="15" fill="#8d9a95">CVSS where a CVE exists.</text>
+  </g>
+  <g transform="translate(440,420)">
+    <rect width="320" height="150" rx="14" fill="#121816" stroke="#26302d"/>
+    <text x="22" y="40" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#60a5fa">05</text>
+    <text x="22" y="76" font-size="24" font-weight="600" fill="#e7eeea">Fix in waves</text>
+    <text x="22" y="108" font-size="15" fill="#8d9a95">Backup + rollback first.</text>
+    <text x="22" y="130" font-size="15" fill="#8d9a95">Quiet hours for impact.</text>
+  </g>
+  <g transform="translate(48,420)">
+    <rect width="320" height="150" rx="14" fill="#121816" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="22" y="40" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#60a5fa">06</text>
+    <text x="22" y="76" font-size="24" font-weight="600" fill="#e7eeea">Verify &amp; record</text>
+    <text x="22" y="108" font-size="15" fill="#8d9a95">Evidence for every fix.</text>
+    <text x="22" y="130" font-size="15" fill="#8d9a95">Log it in the state file.</text>
+  </g>
+</g>
+<g stroke="#34d399" stroke-width="2.5" fill="none" marker-end="url(#a)">
+  <path d="M372 245H434"/>
+  <path d="M764 245H826"/>
+  <path d="M992 324V414"/>
+  <path d="M828 495H766"/>
+  <path d="M436 495H374"/>
+</g>
+<text x="48" y="625" font-family="'JetBrains Mono', Consolas, monospace" font-size="15" fill="#8d9a95">result: 13 findings ranked · critical and high exposure fixed first</text>
+</svg>

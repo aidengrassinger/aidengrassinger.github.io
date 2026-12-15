@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Not found" noindex>
+  <section class="page-head" style="min-height:50vh">
+    <div class="container">
+      <div class="eyebrow">404</div>
+      <h1>Page not found</h1>
+      <p class="lead mono">bash: cd: no such file or directory</p>
+      <div class="btn-row"><a class="btn btn-primary" href={url('/')}>Home</a><a class="btn" href={url('/projects/')}>Projects</a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import { url, categories, profile } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+  bodyClass?: string;
+}
+const { title, description = `${profile.name}: ${profile.headline}. ${profile.heroLine}`, image, jsonLd, noindex = false, bodyClass } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.headline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(url(image || '/og.png'), Astro.site);
+const path = Astro.url.pathname;
+const isActive = (p: string) => path === url(p) || (p !== '/' && path.startsWith(url(p)));
+const nav = [
+  { href: '/about/', label: 'About' },
+  { href: '/skills/', label: 'Skills' },
+  { href: '/experience/', label: 'Experience' },
+  { href: '/writeups/', label: 'Research' },
+  { href: '/resume/', label: 'Resume' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#070909" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <nav class="container nav" aria-label="Main">
+        <a class="brand" href={url('/')} aria-label={`${profile.name}, home`}>
+          <span class="tilde">~/</span><span>aiden</span><span class="dim">.grassinger</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <ul class="nav-links" id="nav-links">
+          <li class="has-dropdown" id="projects-menu">
+            <button class="nav-trigger" aria-expanded="false" aria-controls="projects-dropdown" aria-current={isActive('/projects/') ? 'page' : undefined}>
+              Projects
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <div class="dropdown" id="projects-dropdown">
+              <a href={url('/projects/')}>All projects <span class="mono">~/projects</span></a>
+              {categories.map((c) => (
+                <a href={url(`/${c.path}/`)} aria-current={isActive(`/${c.path}/`) ? 'page' : undefined}>
+                  {c.short} <span class="mono">{c.mono}</span>
+                </a>
+              ))}
+            </div>
+          </li>
+          {nav.map((n) => (
+            <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+          <li><a class="nav-cta" href={url('/contact/')}>Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:8px"><span class="tilde">~/</span><span>aiden</span><span class="dim">.grassinger</span></div>
+          <p class="faint" style="margin:0;max-width:46ch">Built with Astro and hosted for free on GitHub Pages. Every project is checked against real evidence, and AI-assisted work is labeled.</p>
+        </div>
+        <ul class="footer-links" aria-label="Footer">
+          <li><a href={url('/projects/')}>Projects</a></li>
+          <li><a href={url('/writeups/')}>Research</a></li>
+          <li><a href={url('/resume/')}>Resume</a></li>
+          <li><a href={url('/contact/')}>Contact</a></li>
+          <li><a href={profile.links.github} rel="me noopener">GitHub</a></li>
+          <li><a href={profile.links.linkedin} rel="me noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById('site-header');
+      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const toggle = document.getElementById('menu-toggle');
+      const links = document.getElementById('nav-links');
+      toggle?.addEventListener('click', () => {
+        const open = links?.classList.toggle('open') ?? false;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
+
+      const menu = document.getElementById('projects-menu');
+      const trigger = menu?.querySelector('button');
+      trigger?.addEventListener('click', () => {
+        const open = menu?.classList.toggle('open') ?? false;
+        trigger.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        menu?.classList.remove('open');
+        trigger?.setAttribute('aria-expanded', 'false');
+        if (links?.classList.contains('open')) { links.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false'); toggle?.focus(); }
+      });
+      document.addEventListener('click', (e) => {
+        if (menu && !menu.contains(e.target as Node)) { menu.classList.remove('open'); trigger?.setAttribute('aria-expanded', 'false'); }
+      });
+
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver((entries) => {
+          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        }, { rootMargin: '0px 0px -8% 0px' });
+        items.forEach((el) => io.observe(el));
+      } else items.forEach((el) => el.classList.add('in'));
+    </script>
+  </body>
+</html>

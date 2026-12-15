@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import WriteupCard from '../components/WriteupCard.astro';
+import { url, profile, categories, getProjects, getWriteups, inCategory } from '../lib/site';
+
+const projects = await getProjects();
+const featured = projects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => {
+    const pick = ['homelab-security-review', 'cosmos-homelab', 'acng-beamng-mod', 'beanbag-launcher', 'neptune-4-klipper-tuning', 'ai-paper-trader'];
+    const ia = pick.indexOf(a.id), ib = pick.indexOf(b.id);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  })
+  .slice(0, 6);
+const writeups = (await getWriteups()).slice(0, 3);
+const counts = Object.fromEntries(categories.map((c) => [c.id, projects.filter((p) => inCategory(p, c.id)).length]));
+const done = projects.filter((p) => p.data.status === 'completed').length;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  description: profile.headline,
+  url: new URL(url('/'), Astro.site).toString(),
+  sameAs: [profile.links.github, profile.links.linkedin],
+  knowsAbout: ['Cybersecurity', 'Proxmox', 'OPNsense', 'Docker', 'Linux', 'Autodesk Fusion', '3D printing', 'Klipper'],
+};
+---
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span>whoami</span></div>
+        <h1>{profile.name.split(' ')[0]} <span class="accent">{profile.name.split(' ').slice(1).join(' ')}</span></h1>
+        <p class="lead" style="font-size:clamp(1.15rem,1.8vw,1.35rem);color:var(--text);margin-bottom:.6rem">{profile.headline}.</p>
+        <p class="lead">{profile.heroLine}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={url('/projects/')}>
+            View projects
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <a class="btn" href={url('/resume/')}>Resume</a>
+          <a class="btn" href={profile.links.github} rel="me noopener">GitHub</a>
+        </div>
+        <div class="hero-meta">
+          <span>{projects.length} projects · {done} completed</span>
+          <span>{profile.location}</span>
+        </div>
+      </div>
+      <div class="terminal reveal" aria-label="Quick summary">
+        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">~/aiden — focus.txt</span></div>
+        <div class="terminal-body">
+          <div><span class="c">$</span> <span class="v">cat focus.txt</span></div>
+          <div class="row"><span class="k">homelab</span><span class="v">proxmox · opnsense · docker</span></div>
+          <div class="row"><span class="k">security</span><span class="v">self-run review · 13 findings</span></div>
+          <div class="row"><span class="k">cad</span><span class="v">autodesk fusion · prototyping</span></div>
+          <div class="row"><span class="k">printing</span><span class="v">klipper · 2 printers tuned</span></div>
+          <div class="row"><span class="k">code</span><span class="v">typescript · python · lua · c#</span></div>
+          <div style="margin-top:.6rem"><span class="c">$</span> <span class="v">status</span> <span class="k">open to internships</span><span class="cursor" aria-hidden="true"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">featured</div>
+          <h2>Selected work</h2>
+        </div>
+        <a class="btn" href={url('/projects/')}>All {projects.length} projects</a>
+      </div>
+      <div class="grid grid-3">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">areas</div>
+          <h2>What I work on</h2>
+        </div>
+        <p>Each area has its own page with the projects grouped by status: completed, in progress, experimental and planned.</p>
+      </div>
+      <div class="grid grid-3">
+        {categories.map((c) => (
+          <a class="tile reveal" href={url(`/${c.path}/`)}>
+            <span class="mono">{c.mono}</span>
+            <span class="count">{counts[c.id]} projects</span>
+            <h3>{c.label}</h3>
+            <p>{c.intro.split('. ')[0]}.</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container split">
+      <div class="reveal">
+        <div class="eyebrow">how i work</div>
+        <h2>Real systems, careful changes</h2>
+        <ol class="steps">
+          <li><span><strong>Read the live state first.</strong> Docs and notes go out of date.</span></li>
+          <li><span><strong>Back up before changing.</strong> Every change has a rollback.</span></li>
+          <li><span><strong>Change one thing at a time</strong> and measure the result.</span></li>
+          <li><span><strong>Verify with evidence</strong>, like checksums, logs or test data, not assumptions.</span></li>
+          <li><span><strong>Write it down</strong> so the next person (or the next me) can follow it.</span></li>
+        </ol>
+      </div>
+      <div class="callout reveal">
+        <div class="eyebrow">on ai tools</div>
+        <p style="margin:0;color:var(--muted)">{profile.aiStatement}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">research</div>
+          <h2>Write-ups</h2>
+        </div>
+        <a class="btn" href={url('/writeups/')}>All research</a>
+      </div>
+      <div class="grid grid-3">
+        {writeups.map((w) => <WriteupCard post={w} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container">
+      <div class="callout reveal" style="display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap">
+        <div>
+          <h2 style="margin-bottom:.3rem">Let's talk</h2>
+          <p class="muted" style="margin:0">{profile.seekingLine}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={url('/contact/')}>Contact me</a>
+          <a class="btn" href={url('/resume/')}>View resume</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

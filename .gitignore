@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# Local-only files: never commit
+.privacy-local.json
+obsidian-import-report.md
+
+# Private review notes: never published
+private/

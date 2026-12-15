@@ -1,0 +1,19 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { groupByStatus, type Project } from '../lib/site';
+interface Props { projects: Project[]; level?: 'h2' | 'h3' }
+const { projects, level = 'h2' } = Astro.props;
+const groups = groupByStatus(projects);
+const H = level;
+---
+{groups.map((g) => (
+  <section class="status-group" data-group={g.status} aria-labelledby={`grp-${g.status}`}>
+    <header>
+      <H id={`grp-${g.status}`}><span class={`status status-${g.status}`} style="font-size:.8rem;vertical-align:.2em;margin-right:.5rem">{g.items.length}</span>{g.label}</H>
+      <p>{g.blurb}</p>
+    </header>
+    <div class="grid grid-3">
+      {g.items.map((p) => <ProjectCard project={p} headingLevel={level === 'h2' ? 'h3' : 'h3'} />)}
+    </div>
+  </section>
+))}

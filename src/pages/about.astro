@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, profile, getProjects } from '../lib/site';
+const projects = await getProjects();
+const count = (s: string) => projects.filter((p) => p.data.status === s).length;
+---
+<Base title="About" description={`About ${profile.name}: ${profile.headline}.`}>
+  <section class="page-head">
+    <div class="container">
+      <div class="eyebrow">cat about.md</div>
+      <h1>About me</h1>
+      <p class="lead">{profile.headline}.</p>
+    </div>
+  </section>
+  <section class="container split" style="padding-bottom:48px">
+    <div class="prose">
+      {profile.about.map((p) => <p>{p}</p>)}
+      <h2>How I use AI</h2>
+      <p>{profile.aiStatement}</p>
+      <h2>Interests</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">{profile.interests.map((i) => <span class="chip">{i}</span>)}</div>
+    </div>
+    <aside class="stack">
+      <div class="terminal">
+        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">projects --summary</span></div>
+        <div class="terminal-body">
+          <div class="row"><span class="k">completed</span><span class="v">{count('completed')}</span></div>
+          <div class="row"><span class="k">in progress</span><span class="v">{count('in-progress')}</span></div>
+          <div class="row"><span class="k">experimental</span><span class="v">{count('experimental')}</span></div>
+          <div class="row"><span class="k">planned</span><span class="v">{count('planned')}</span></div>
+        </div>
+      </div>
+      <div class="entry">
+        <h3 style="font-size:1rem">Quick facts</h3>
+        <ul>
+          <li>Based in the {profile.location}</li>
+          <li>Engineering Design pathway student</li>
+          <li>Lifeguard, City of Shawnee</li>
+          <li>Competitive swimmer</li>
+        </ul>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={url('/resume/')}>Resume</a>
+        <a class="btn" href={url('/contact/')}>Contact</a>
+        <a class="btn" href={profile.links.engineeringPortfolio} rel="noopener">Class portfolio</a>
+      </div>
+    </aside>
+  </section>
+</Base>

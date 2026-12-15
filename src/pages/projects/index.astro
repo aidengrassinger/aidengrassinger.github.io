@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import StatusGroups from '../../components/StatusGroups.astro';
+import { getProjects, categories, STATUS, STATUS_ORDER, inCategory } from '../../lib/site';
+
+const projects = await getProjects();
+---
+<Base title="Projects" description="Every project, searchable and filterable by area and status: cybersecurity, homelab, software, engineering design, game modding, 3D printing and hardware.">
+  <section class="page-head">
+    <div class="container">
+      <div class="eyebrow">ls ~/projects</div>
+      <h1>Projects</h1>
+      <p class="lead">Everything I've built, grouped as completed, in progress, experimental or planned. Each entry says what I did myself, what it builds on and whether AI tools helped.</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:40px">
+    <form class="filters" id="filters" role="search" aria-label="Filter projects" onsubmit="return false">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        <label for="q" class="sr-only">Search projects</label>
+        <input id="q" name="q" type="search" placeholder="Search by name, tool or skill (try Klipper, Fusion, Docker)" autocomplete="off" />
+      </div>
+      <div class="filter-row" role="group" aria-label="Area">
+        <span class="label">area</span>
+        <button type="button" class="fbtn" data-cat="all" aria-pressed="true">All <span class="faint">{projects.length}</span></button>
+        {categories.map((c) => (
+          <button type="button" class="fbtn" data-cat={c.id} aria-pressed="false">{c.short} <span class="faint">{projects.filter((p) => inCategory(p, c.id)).length}</span></button>
+        ))}
+      </div>
+      <div class="filter-row" role="group" aria-label="Status">
+        <span class="label">status</span>
+        <button type="button" class="fbtn" data-status="all" aria-pressed="true">Any</button>
+        {STATUS_ORDER.map((s) => (
+          <button type="button" class="fbtn" data-status={s} aria-pressed="false">{STATUS[s].label}</button>
+        ))}
+        <span class="result-count" id="count" aria-live="polite" style="margin-left:auto">{projects.length} shown</span>
+      </div>
+    </form>
+
+    <div id="results">
+      <StatusGroups projects={projects} />
+    </div>
+    <p class="empty" id="empty" hidden>No projects match that search. <button type="button" class="fbtn" id="reset">Clear filters</button></p>
+  </section>
+
+  <script>
+    const q = document.getElementById('q') as HTMLInputElement;
+    const cards = [...document.querySelectorAll<HTMLElement>('#results .card')];
+    const groups = [...document.querySelectorAll<HTMLElement>('#results .status-group')];
+    const count = document.getElementById('count')!;
+    const empty = document.getElementById('empty')!;
+    const catBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const statusBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-status]')].filter((b) => b.tagName === 'BUTTON');
+
+    const params = new URLSearchParams(location.search);
+    let cat = params.get('area') || 'all';
+    let status = params.get('status') || 'all';
+    q.value = params.get('q') || '';
+
+    function apply() {
+      const terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const c of cards) {
+        const ok =
+          (cat === 'all' || (c.dataset.cats || '').split(' ').includes(cat)) &&
+          (status === 'all' || c.dataset.status === status) &&
+          terms.every((t) => (c.dataset.search || '').includes(t));
+        c.hidden = !ok;
+        if (ok) { shown++; c.classList.add('in'); }
+      }
+      for (const g of groups) {
+        const visible = [...g.querySelectorAll<HTMLElement>('.card')].filter((c) => !c.hidden).length;
+        g.hidden = visible === 0;
+        const badge = g.querySelector('header .status');
+        if (badge) badge.textContent = String(visible);
+      }
+      catBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+      statusBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.status === status)));
+      count.textContent = `${shown} shown`;
+      empty.hidden = shown !== 0;
+      const p = new URLSearchParams();
+      if (cat !== 'all') p.set('area', cat);
+      if (status !== 'all') p.set('status', status);
+      if (q.value.trim()) p.set('q', q.value.trim());
+      history.replaceState(null, '', `${location.pathname}${p.toString() ? '?' + p : ''}`);
+    }
+
+    catBtns.forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat!; apply(); }));
+    statusBtns.forEach((b) => b.addEventListener('click', () => { status = b.dataset.status!; apply(); }));
+    q.addEventListener('input', apply);
+    document.getElementById('reset')?.addEventListener('click', () => { cat = 'all'; status = 'all'; q.value = ''; apply(); q.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    });
+    apply();
+  </script>
+</Base>

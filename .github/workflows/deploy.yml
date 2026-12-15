@@ -1,0 +1,50 @@
+name: Build and deploy portfolio
+
+on:
+  push:
+    branches: [main]
+  # Weekly rebuild so the GitHub repo stats stay fresh
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      # Privacy check, GitHub data refresh, Astro build and post-build privacy check
+      # all run inside `npm run build:ci`. Any private-looking content fails the build.
+      - name: Install, build and upload
+        uses: withastro/action@v6
+        with:
+          node-version: 24
+          build-cmd: npm run build:ci
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Private words the privacy scan must block, one per line (repository secret).
+          PRIVACY_TERMS: ${{ secrets.PRIVACY_TERMS }}
+          # Set these as repository variables (Settings > Secrets and variables > Actions > Variables)
+          SITE_URL: ${{ vars.SITE_URL }}
+          BASE_PATH: ${{ vars.BASE_PATH }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,74 @@
+[
+  {
+    "group": "Security",
+    "note": "Defensive work on systems I own.",
+    "skills": [
+      { "name": "Security assessment of my own infrastructure", "evidence": ["homelab-security-review"] },
+      { "name": "Risk ranking (exposure × impact, CVSS)", "evidence": ["homelab-security-review"] },
+      { "name": "Firewall, NAT and exposure reduction", "evidence": ["homelab-security-review", "cosmos-homelab"] },
+      { "name": "SSH hardening and patch management", "evidence": ["homelab-security-review"] },
+      { "name": "Firmware backup and integrity checks (SHA-256)", "evidence": ["rf-embedded-research-tool"] },
+      { "name": "Embedded and RF basics (sub-GHz, NFC, IR)", "evidence": ["rf-embedded-research-tool"] }
+    ]
+  },
+  {
+    "group": "Infrastructure",
+    "note": "Learned by running it for my household.",
+    "skills": [
+      { "name": "Proxmox VE (LXC and VMs)", "evidence": ["cosmos-homelab", "self-hosted-ai-agents"] },
+      { "name": "OPNsense routing, DHCP and DNS (Unbound)", "evidence": ["cosmos-homelab"] },
+      { "name": "Docker and Docker Compose", "evidence": ["cosmos-homelab"] },
+      { "name": "Linux administration (Debian, systemd)", "evidence": ["cosmos-homelab", "self-hosted-ai-agents"] },
+      { "name": "Reverse proxy and TLS (nginx)", "evidence": ["cosmos-homelab"] },
+      { "name": "Backups, SMART monitoring and change control", "evidence": ["cosmos-homelab", "homelab-security-review"] },
+      { "name": "Network troubleshooting from logs (WebRTC, SCTP)", "evidence": ["cosmos-homelab"], "writeups": ["game-streaming-lag"] }
+    ]
+  },
+  {
+    "group": "Software",
+    "note": "Often built with AI coding assistants. See each project for my part.",
+    "skills": [
+      { "name": "TypeScript and React", "evidence": ["opencode-mission-control", "ai-paper-trader"] },
+      { "name": "Python (FastAPI, Win32, scripting)", "evidence": ["ai-paper-trader", "hexmic"] },
+      { "name": "Lua and Luau (BeamNG, Roblox with Rojo)", "evidence": ["acng-beamng-mod", "keycap-kingdom", "the-descent"] },
+      { "name": "Swift and SwiftUI", "evidence": ["whoop-timer-ios"] },
+      { "name": "Desktop apps (Tauri, Win32)", "evidence": ["opencode-mission-control", "hexmic"] },
+      { "name": "Local LLMs (Ollama, LM Studio)", "evidence": ["ai-paper-trader", "minecraft-ai-companion"] },
+      { "name": "Git, GitHub Releases and GitHub Actions", "evidence": ["acng-beamng-mod", "opencode-mission-control", "whoop-timer-ios"] },
+      { "name": "Testing and linting (pytest, Selene, StyLua)", "evidence": ["ai-paper-trader", "keycap-kingdom"] }
+    ]
+  },
+  {
+    "group": "Engineering & CAD",
+    "note": "From the Engineering Design pathway and my own designs.",
+    "skills": [
+      { "name": "Autodesk Fusion modeling and drawings", "evidence": ["shanghai-after-dark", "castle-challenge", "fusion-fundamentals"] },
+      { "name": "Design briefs and decision matrices", "evidence": ["beanbag-launcher", "pumpkin-pong-carnival-game"] },
+      { "name": "Prototyping and iteration", "evidence": ["beanbag-launcher", "accord-gauge"] },
+      { "name": "Test data and basic statistics", "evidence": ["beanbag-launcher", "pumpkin-pong-carnival-game"] },
+      { "name": "Precision measurement (dial caliper)", "evidence": ["fusion-fundamentals", "accord-gauge"] },
+      { "name": "Team management", "evidence": ["pumpkin-pong-carnival-game"] }
+    ]
+  },
+  {
+    "group": "Fabrication & Hardware",
+    "note": "Two Klipper printers and a lot of measuring.",
+    "skills": [
+      { "name": "Klipper and Moonraker tuning", "evidence": ["neptune-4-klipper-tuning", "centauri-carbon-open-firmware"], "writeups": ["klipper-speed-limits"] },
+      { "name": "OrcaSlicer profiles", "evidence": ["neptune-4-klipper-tuning", "batman-cosplay-armor"] },
+      { "name": "PLA and ASA printing", "evidence": ["batman-cosplay-armor", "accord-gauge"] },
+      { "name": "Designing for printability", "evidence": ["christmas-mini-putter", "accord-gauge"] },
+      { "name": "ESP32 and firmware flashing", "evidence": ["rf-embedded-research-tool"] },
+      { "name": "Betaflight diagnostics", "evidence": ["fpv-drone-diagnosis"] }
+    ]
+  },
+  {
+    "group": "Professional",
+    "note": "",
+    "skills": [
+      { "name": "Technical writing and documentation", "evidence": ["homelab-security-review"], "writeups": ["game-streaming-lag", "klipper-speed-limits"] },
+      { "name": "Honest reporting of results", "evidence": ["pumpkin-pong-carnival-game", "ai-paper-trader"] },
+      { "name": "Safety and reliability (lifeguard)", "evidence": [], "page": "/experience/" }
+    ]
+  }
+]

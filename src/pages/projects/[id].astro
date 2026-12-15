@@ -1,0 +1,132 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { url, asset, getProjects, category, STATUS, repoInfo, fmtMonth, fmtDate, inCategory, type Project } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  return all.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, prev: all[i - 1], next: all[i + 1], all },
+  }));
+}
+interface Props { project: Project; prev?: Project; next?: Project; all: Project[] }
+const { project, prev, next, all } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+const cat = category(d.category);
+const gh = repoInfo(d.repo);
+const langTotal = gh ? Object.values(gh.languages).reduce((a, b) => a + b, 0) : 0;
+const langColors = ['#34d399', '#60a5fa', '#fbbf24', '#c4b5fd', '#f472b6', '#94a3b8'];
+const langs = gh ? Object.entries(gh.languages).slice(0, 6) : [];
+const related = all.filter((p) => p.id !== project.id && inCategory(p, d.category)).slice(0, 3);
+const light = d.cover?.endsWith('.png') || d.cover?.endsWith('.jpg');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: d.title,
+  description: d.summary,
+  author: { '@type': 'Person', name: 'Aiden Grassinger' },
+  keywords: d.tech.join(', '),
+  ...(d.repo ? { codeRepository: d.repo } : {}),
+};
+---
+<Base title={d.title} description={d.summary} jsonLd={jsonLd}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={url('/projects/')}>~/projects</a><span>/</span><a href={url(`/${cat.path}/`)}>{cat.path}</a><span>/</span><span aria-current="page">{project.id}</span>
+      </nav>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem">
+        <span class={`status status-${d.status}`}>{STATUS[d.status].label}</span>
+        {d.aiAssisted && <span class="chip chip-ai">AI-assisted</span>}
+        {d.draft && <span class="chip" style="color:var(--amber)">draft (not published)</span>}
+      </div>
+      <h1 style="font-size:clamp(2rem,4vw,3rem)">{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </div>
+  </section>
+
+  <div class="container project-layout" style="padding-bottom:48px">
+    <article>
+      {d.cover && (
+        <figure class={`cover-figure${light ? ' light' : ''}`}>
+          <img src={asset(d.cover)} alt={d.coverAlt || ''} width="1200" height="675" />
+          {d.coverAlt && <figcaption>{d.coverAlt}</figcaption>}
+        </figure>
+      )}
+
+      {d.aiAssisted && (
+        <div class="note ai" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9.4l-4.2 1.8L12 16l-1.8-4.8L6 9.4l4.2-1.8z" /><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" /></svg>
+          <span><strong>AI-assisted.</strong> AI coding or design assistants did a large share of the hands-on work. "My contribution" in the project facts says exactly what I did.</span>
+        </div>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(d.challenges.length > 0 || d.results.length > 0 || d.lessons.length > 0) && (
+        <div class="detail-grid">
+          {d.results.length > 0 && (
+            <section class="detail"><h3>Results</h3><ul>{d.results.map((r) => <li>{r}</li>)}</ul></section>
+          )}
+          {d.challenges.length > 0 && (
+            <section class="detail blue"><h3>Challenges</h3><ul>{d.challenges.map((r) => <li>{r}</li>)}</ul></section>
+          )}
+          {d.lessons.length > 0 && (
+            <section class="detail amber"><h3>Lessons learned</h3><ul>{d.lessons.map((r) => <li>{r}</li>)}</ul></section>
+          )}
+        </div>
+      )}
+
+      {related.length > 0 && (
+        <section style="margin-top:56px" aria-labelledby="related">
+          <h2 id="related" style="font-size:1.3rem">More in {cat.label}</h2>
+          <div class="grid grid-3" style="margin-top:16px">
+            {related.map((p) => <ProjectCard project={p} />)}
+          </div>
+        </section>
+      )}
+
+      <nav class="pager" aria-label="More projects">
+        {prev ? <a href={url(`/projects/${prev.id}/`)}><span class="mono">← previous</span>{prev.data.title}</a> : <span></span>}
+        {next ? <a class="next" href={url(`/projects/${next.id}/`)}><span class="mono">next →</span>{next.data.title}</a> : <span></span>}
+      </nav>
+    </article>
+
+    <aside class="facts" aria-label="Project facts">
+      <dl>
+        <div><dt>Status</dt><dd><span class={`status status-${d.status}`}>{STATUS[d.status].label}</span></dd></div>
+        <div><dt>Area</dt><dd><a href={url(`/${cat.path}/`)}>{cat.label}</a>{d.alsoIn.length > 0 && <span class="faint">{' · also '}{d.alsoIn.map((c) => category(c).short).join(', ')}</span>}</dd></div>
+        <div><dt>Started</dt><dd>{fmtMonth(d.started)}</dd></div>
+        {d.team && <div><dt>Team</dt><dd>{d.team}</dd></div>}
+        <div><dt>My contribution</dt><dd>{d.role}</dd></div>
+        <div><dt>Technologies</dt><dd class="chips">{d.tech.map((t) => <span class="chip">{t}</span>)}</dd></div>
+        {d.builtOn.length > 0 && <div><dt>Builds on</dt><dd>{d.builtOn.join('; ')}</dd></div>}
+        {gh && (
+          <div>
+            <dt>GitHub</dt>
+            <dd>
+              {langTotal > 0 && (
+                <>
+                  <div class="langbar" aria-hidden="true">{langs.map(([, v], i) => <span style={`width:${(v / langTotal) * 100}%;background:${langColors[i]}`} />)}</div>
+                  <div class="langs">{langs.map(([k, v], i) => <span><i style={`background:${langColors[i]}`} />{k} {Math.round((v / langTotal) * 100)}%</span>)}</div>
+                </>
+              )}
+              <div class="faint" style="font-size:.82rem;margin-top:6px">
+                Last push {fmtDate(gh.pushedAt)}
+                {gh.latestRelease && <> · latest release <a href={gh.latestRelease.url}>{gh.latestRelease.tag}</a></>}
+              </div>
+            </dd>
+          </div>
+        )}
+        <div><dt>Last verified</dt><dd class="faint">{fmtDate(d.verified)}</dd></div>
+        {d.repo && <a class="btn" href={d.repo} rel="noopener">View repository</a>}
+        {d.link && <a class="btn btn-primary" href={d.link} rel="noopener">{d.linkLabel || 'Open project'}</a>}
+      </dl>
+    </aside>
+  </div>
+</Base>

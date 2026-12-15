@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, profile } from '../lib/site';
+---
+<Base title="Experience" description="Work experience, education and activities.">
+  <section class="page-head">
+    <div class="container">
+      <div class="eyebrow">cat experience.log</div>
+      <h1>Experience</h1>
+      <p class="lead">Work, school and the long-running independent projects that taught me the most.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:48px;max-width:900px">
+    <h2 style="font-size:1.3rem">Work</h2>
+    <div class="timeline" style="margin-bottom:40px">
+      {profile.experience.map((e) => (
+        <article class="entry reveal">
+          <div class="entry-head"><h3>{e.title} <span class="org">· {e.org}</span></h3>{e.when && <span class="mono faint">{e.when}</span>}</div>
+          <ul>{e.details.map((d) => <li>{d}</li>)}</ul>
+          {e.kind === 'independent' && <p style="margin:.8rem 0 0"><a href={url('/homelab/')}>See the homelab projects →</a></p>}
+        </article>
+      ))}
+    </div>
+    <h2 style="font-size:1.3rem">Education</h2>
+    <div class="timeline" style="margin-bottom:40px">
+      {profile.education.map((e) => (
+        <article class="entry reveal">
+          <div class="entry-head"><h3>{e.title} <span class="org">· {e.org}</span></h3><span class="mono faint">{e.when}</span></div>
+          <ul>{e.details.map((d) => <li>{d}</li>)}</ul>
+          <p style="margin:.8rem 0 0"><a href={url('/engineering/')}>See the engineering projects →</a></p>
+        </article>
+      ))}
+    </div>
+    <h2 style="font-size:1.3rem">Activities</h2>
+    <div class="timeline">
+      {profile.activities.map((a) => (
+        <article class="entry reveal">
+          <div class="entry-head"><h3>{a.title} <span class="org">· {a.org}</span></h3></div>
+          <p class="muted" style="margin:.6rem 0 0">{a.details}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

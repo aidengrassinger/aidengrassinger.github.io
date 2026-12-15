@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../lib/site';
+---
+<Base title="Contact" description={`Contact ${profile.name}.`}>
+  <section class="page-head">
+    <div class="container" style="max-width:820px">
+      <div class="eyebrow">ping aiden</div>
+      <h1>Contact</h1>
+      <p class="lead">{profile.seekingLine} The best way to reach me is email or LinkedIn.</p>
+    </div>
+  </section>
+  <section class="container" style="max-width:820px;padding-bottom:56px">
+    <ul class="contact-list">
+      <li><a href={`mailto:${profile.email}`}><span><strong>Email</strong><br /><span class="muted">{profile.email}</span></span><span class="mono">mailto →</span></a></li>
+      <li><a href={profile.links.linkedin} rel="me noopener"><span><strong>LinkedIn</strong><br /><span class="muted">Aiden Grassinger</span></span><span class="mono">linkedin →</span></a></li>
+      <li><a href={profile.links.github} rel="me noopener"><span><strong>GitHub</strong><br /><span class="muted">@{profile.handle}</span></span><span class="mono">github →</span></a></li>
+      <li><a href={profile.links.engineeringPortfolio} rel="noopener"><span><strong>Engineering class portfolio</strong><br /><span class="muted">Google Sites</span></span><span class="mono">sites →</span></a></li>
+    </ul>
+    <p class="faint" style="margin-top:1.5rem;font-size:.9rem">This is a static site with no contact form and no tracking.</p>
+  </section>
+</Base>

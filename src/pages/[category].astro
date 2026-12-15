@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import StatusGroups from '../components/StatusGroups.astro';
+import WriteupCard from '../components/WriteupCard.astro';
+import { url, categories, getProjects, getWriteups, inCategory, type Category } from '../lib/site';
+
+export async function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: c.path }, props: { cat: c } }));
+}
+interface Props { cat: Category }
+const { cat } = Astro.props;
+const projects = (await getProjects()).filter((p) => inCategory(p, cat.id));
+const ids = new Set(projects.map((p) => p.id));
+const writeups = (await getWriteups()).filter((w) => w.data.related.some((r) => ids.has(r)));
+---
+<Base title={cat.label} description={cat.intro}>
+  <section class="page-head">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href={url('/projects/')}>~/projects</a><span>/</span><span aria-current="page">{cat.path}</span></nav>
+      <div class="eyebrow">cd {cat.mono}</div>
+      <h1>{cat.label}</h1>
+      <p class="lead">{cat.intro}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:1.2rem" aria-label="Focus areas">
+        {cat.focus.map((f) => <span class="chip">{f}</span>)}
+      </div>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:24px">
+    {projects.length ? <StatusGroups projects={projects} /> : <p class="empty">Nothing here yet.</p>}
+    <p class="faint mono" style="margin-top:-12px">
+      <a href={url(`/projects/?area=${cat.id}`)}>Search and filter these in the project list →</a>
+    </p>
+  </section>
+  {writeups.length > 0 && (
+    <section class="container section-tight">
+      <h2 style="font-size:1.3rem">Related research</h2>
+      <div class="grid grid-3" style="margin-top:16px">{writeups.map((w) => <WriteupCard post={w} />)}</div>
+    </section>
+  )}
+</Base>

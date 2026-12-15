@@ -1,0 +1,134 @@
+---
+import Base from '../layouts/Base.astro';
+import skills from '../data/skills.json';
+import { url, profile, getProjects, STATUS } from '../lib/site';
+import { existsSync } from 'node:fs';
+
+// Generated from src/data/profile.json, src/data/skills.json and every project with `resume: true`.
+const projects = (await getProjects()).filter((p) => p.data.resume);
+const order = ['cybersecurity', 'homelab', 'engineering', '3d-printing', 'software', 'game-dev', 'hardware'];
+projects.sort((a, b) => order.indexOf(a.data.category) - order.indexOf(b.data.category) || a.data.order - b.data.order);
+const site = new URL(url('/'), Astro.site).toString().replace(/^https?:\/\//, '').replace(/\/$/, '');
+const hasPdf = existsSync('public/resume.pdf');
+---
+<Base title="Resume" description={`Resume of ${profile.name}, generated from the verified projects on this site.`} bodyClass="resume-page">
+  <section class="page-head no-print">
+    <div class="container" style="max-width:900px">
+      <div class="eyebrow">resume --generate</div>
+      <h1>Resume</h1>
+      <p class="lead">Built automatically from the same verified project data as the rest of this site, so it stays up to date.</p>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button" onclick="window.print()">Print or save as PDF</button>
+        {hasPdf && <a class="btn" href={url('/resume.pdf')} download>Download PDF</a>}
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="max-width:900px;padding-bottom:56px">
+    <article class="paper" aria-label="Resume">
+      <header class="r-head">
+        <div>
+          <h1>{profile.name}</h1>
+          <p class="r-sub">{profile.headline}</p>
+        </div>
+        <ul class="r-contact">
+          <li>{profile.location}</li>
+          <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li><a href={profile.links.linkedin}>linkedin.com/in/aiden-grassinger-a4728936b</a></li>
+          <li><a href={profile.links.github}>github.com/{profile.handle}</a></li>
+          <li><a href={url('/')}>{site}</a></li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p>High school student in the Engineering Design pathway who runs a home server for my household (Proxmox, OPNsense, Docker), ran a security review of it and fixed the worst findings first, tunes Klipper 3D printers with measured tests, and designs in Autodesk Fusion. {profile.seekingLine}</p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        {profile.education.map((e) => (
+          <div class="r-item">
+            <div class="r-line"><strong>{e.title}</strong><span>{e.when}</span></div>
+            <div class="r-org">{e.org}</div>
+            <ul>{e.details.map((d) => <li>{d}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        {profile.experience.map((e) => (
+          <div class="r-item">
+            <div class="r-line"><strong>{e.title}</strong><span>{e.when}</span></div>
+            <div class="r-org">{e.org}</div>
+            <ul>{e.details.slice(0, 3).map((d) => <li>{d}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Selected projects</h2>
+        {projects.map((p) => (
+          <div class="r-item">
+            <div class="r-line">
+              <strong>{p.data.title}</strong>
+              <span>{STATUS[p.data.status].label}{p.data.aiAssisted ? ' · AI-assisted' : ''}</span>
+            </div>
+            <div class="r-org">{p.data.tech.slice(0, 4).join(' · ')}</div>
+            <p class="r-desc">{p.data.summary}</p>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        {skills.filter((g) => g.group !== 'Professional').map((g) => (
+          <p class="r-skills"><strong>{g.group}:</strong> {g.skills.slice(0, 6).map((s) => s.name).join(' · ')}</p>
+        ))}
+      </section>
+
+      <section>
+        <h2>Activities</h2>
+        {profile.activities.map((a) => <p class="r-skills"><strong>{a.title}:</strong> {a.org}</p>)}
+      </section>
+      <p class="r-foot">AI-assisted means AI coding or design tools did a large share of the hands-on work. Details of my role are at {site}.</p>
+    </article>
+  </div>
+</Base>
+
+<style is:global>
+  .paper { background: #fbfcfb; color: #121614; border-radius: 16px; padding: clamp(24px, 5vw, 52px); font-size: 0.93em; line-height: 1.5; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+  .paper a { color: #0b6b4c; text-decoration: none; }
+  .paper h1 { font-size: 2em; margin: 0; letter-spacing: -0.03em; color: #0a0d0c; }
+  .paper h2 { font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.12em; color: #0b6b4c; border-bottom: 1.5px solid #d5ddd9; padding-bottom: 4px; margin: 1.4em 0 0.6em; font-family: var(--mono); font-weight: 600; }
+  .paper ul { margin: 0.25em 0 0; padding-left: 1.1em; }
+  .paper li { margin: 0.1em 0; }
+  .paper p { margin: 0 0 0.4em; }
+  .r-head { display: flex; justify-content: space-between; gap: 1em 2em; flex-wrap: wrap; border-bottom: 3px solid #10b981; padding-bottom: 14px; }
+  .r-sub { color: #45524d; margin: 4px 0 0 !important; }
+  .r-contact { list-style: none; padding: 0 !important; margin: 0 !important; text-align: right; font-size: 0.85em; color: #45524d; }
+  .r-item { margin-bottom: 0.7em; break-inside: avoid; }
+  .r-line { display: flex; justify-content: space-between; gap: 1em; }
+  .r-line span { color: #5b6863; font-size: 0.85em; white-space: nowrap; }
+  .r-org { color: #5b6863; font-size: 0.85em; }
+  .r-skills { font-size: 0.88em; }
+  .r-desc { margin: 0.15em 0 0 !important; }
+  .r-foot { margin-top: 1.2em !important; font-size: 0.75em; color: #6b7873; }
+  @media (max-width: 640px) { .r-contact { text-align: left; } .r-line { flex-direction: column; gap: 0; } }
+  @media print {
+    @page { margin: 0.5in; }
+    html, body { background: #fff !important; color-scheme: light !important; }
+    :root { color-scheme: light !important; }
+    body { font-size: 10pt; }
+    .paper h2 { margin: 0.75em 0 0.35em; }
+    .r-item { margin-bottom: 0.45em; }
+    .r-head { padding-bottom: 8px; }
+    .r-contact { display: flex; flex-wrap: wrap; gap: 0 14px; text-align: left; }
+    .paper h1 { font-size: 1.7em; }
+    body::before, .site-header, .site-footer, .no-print, .skip-link { display: none !important; }
+    .container { width: 100% !important; max-width: none !important; padding: 0 !important; }
+    .paper { box-shadow: none; padding: 0; border-radius: 0; background: #fff; font-size: 9pt; line-height: 1.38; }
+    .paper a { color: #0b6b4c; }
+  }
+</style>

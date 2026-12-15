@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cybersecurity",
+    "label": "Cybersecurity",
+    "path": "cybersecurity",
+    "short": "Security",
+    "mono": "~/security",
+    "intro": "Defensive security on systems I own: reviewing my own network, fixing what I find in order of real risk, and learning embedded and RF security on hardware I control. Everything here is authorized, read-only first, and backed up before changes.",
+    "focus": ["Security assessment of my own infrastructure", "Network and firewall hardening", "Risk-ranked remediation with rollback plans", "Embedded and RF security learning", "Safe-by-default automation"]
+  },
+  {
+    "id": "homelab",
+    "label": "Homelab & Infrastructure",
+    "path": "homelab",
+    "short": "Homelab",
+    "mono": "~/homelab",
+    "intro": "My home server runs the network for my house: a Proxmox host with a virtual OPNsense firewall and router, and a Debian container running a Docker stack of nearly 30 services. It's where I learn Linux, networking, DNS, reverse proxies, monitoring and backups by running them for real.",
+    "focus": ["Proxmox virtualization (LXC first)", "OPNsense firewall and routing", "Docker and Docker Compose", "Linux administration", "DNS filtering, TLS and reverse proxy", "Monitoring and backups"]
+  },
+  {
+    "id": "software",
+    "label": "Software Development & AI",
+    "path": "software",
+    "short": "Software",
+    "mono": "~/software",
+    "intro": "Tools I build to solve my own problems: desktop dashboards, automation, a paper-trading research platform, local AI integrations and small apps. I build a lot of this with AI coding assistants, and each entry says how much.",
+    "focus": ["TypeScript, Python, C#, Swift, Lua/Luau", "Desktop apps (Tauri, WinForms, Win32)", "Local LLMs (Ollama, LM Studio)", "Testing and verification", "GitHub Actions CI"]
+  },
+  {
+    "id": "engineering",
+    "label": "Engineering Design & CAD",
+    "path": "engineering",
+    "short": "Engineering",
+    "mono": "~/engineering",
+    "intro": "Work from my Engineering Design pathway and my own CAD projects. I design in Autodesk Fusion, collect test data, and change one thing at a time between iterations.",
+    "focus": ["Autodesk Fusion modeling and drawings", "Design briefs and decision matrices", "Prototyping and iteration", "Measurement with calipers", "Test data and statistics"]
+  },
+  {
+    "id": "game-dev",
+    "label": "Game Modding & Development",
+    "path": "game-modding",
+    "short": "Game modding",
+    "mono": "~/games",
+    "intro": "Mods, games and tools for games: a BeamNG tire-physics mod with public beta releases, Roblox games built with a real toolchain (Rojo, Selene, StyLua), animation work in Blender, and an original browser game.",
+    "focus": ["BeamNG modding (Lua)", "Roblox Luau with Rojo", "Blender animation", "Browser games (HTML5 canvas)", "Playtesting and tuning"]
+  },
+  {
+    "id": "3d-printing",
+    "label": "3D Printing",
+    "path": "3d-printing",
+    "short": "3D printing",
+    "mono": "~/printing",
+    "intro": "I run two Klipper-based printers, an Elegoo Neptune 4 and an Elegoo Centauri Carbon on open community firmware. I tune them with measured tests, not guesses, and print functional parts, prototypes and cosplay armor.",
+    "focus": ["Klipper and Moonraker", "Motion, flow and pressure-advance testing", "OrcaSlicer profiles", "PLA and ASA", "Fit prototypes and finishing"]
+  },
+  {
+    "id": "hardware",
+    "label": "Hardware & Embedded",
+    "path": "hardware",
+    "short": "Hardware",
+    "mono": "~/hardware",
+    "intro": "Hands-on hardware work: ESP32 boards, an FPV drone, car electronics and the machines in my homelab. I start read-only, back up firmware before flashing, and verify with checksums.",
+    "focus": ["ESP32 and firmware flashing", "Betaflight diagnostics", "Server hardware", "OBD-II and CAN basics", "Safe flashing and backups"]
+  }
+]

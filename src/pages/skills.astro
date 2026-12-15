@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import skills from '../data/skills.json';
+import { url, getProjects, getWriteups } from '../lib/site';
+const projects = await getProjects();
+const writeups = await getWriteups();
+const pTitle = (id: string) => projects.find((p) => p.id === id)?.data.title;
+const wTitle = (id: string) => writeups.find((w) => w.id === id)?.data.title;
+---
+<Base title="Technical Skills" description="Technical skills in security, infrastructure, software, CAD and fabrication. Each one links to the projects that show it.">
+  <section class="page-head">
+    <div class="container">
+      <div class="eyebrow">cat skills.txt</div>
+      <h1>Technical skills</h1>
+      <p class="lead">No percentage bars. Each skill links to the projects where I actually used it, so you can check the evidence yourself.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:48px">
+    <div class="grid grid-2">
+      {skills.map((g) => (
+        <section class="skill-group reveal" aria-labelledby={`sg-${g.group}`}>
+          <h2 id={`sg-${g.group}`}>{g.group}</h2>
+          {g.note && <p>{g.note}</p>}
+          <ul class="skill-list">
+            {g.skills.map((s) => (
+              <li>
+                <span class="skill-name">{s.name}</span>
+                <span class="evidence">
+                  {s.evidence.filter(pTitle).map((id) => <a href={url(`/projects/${id}/`)}>{pTitle(id)}</a>)}
+                  {(s as { writeups?: string[] }).writeups?.filter(wTitle).map((id) => <a href={url(`/writeups/${id}/`)}>{wTitle(id)}</a>)}
+                  {(s as { page?: string }).page && <a href={url((s as { page: string }).page)}>Experience</a>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import WriteupCard from '../../components/WriteupCard.astro';
+import { getWriteups } from '../../lib/site';
+const posts = await getWriteups();
+---
+<Base title="Research & Write-ups" description="Technical write-ups and research notes: troubleshooting, security reviews of my own systems, and measured hardware testing.">
+  <section class="page-head">
+    <div class="container">
+      <div class="eyebrow">ls ~/research</div>
+      <h1>Research &amp; write-ups</h1>
+      <p class="lead">How I worked through real problems: what I measured, what I concluded and what I still don't know. Security write-ups only cover systems I own and am authorized to test, and I leave out details of anything still open.</p>
+    </div>
+  </section>
+  <section class="container" style="padding-bottom:48px">
+    <div class="grid grid-2">{posts.map((p) => <WriteupCard post={p} />)}</div>
+  </section>
+</Base>

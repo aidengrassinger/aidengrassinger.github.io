@@ -1,0 +1,100 @@
+{
+  "fetchedAt": "2026-12-14T20:25:11.270Z",
+  "repos": {
+    "agames21/acng": {
+      "fullName": "AGames21/ACNG",
+      "description": "Freeroam-first BeamNG driving mod: richer tires, feedback and telemetry, with native soft-body deformation and damage.",
+      "language": "Python",
+      "languages": {
+        "Python": 498405,
+        "Lua": 446970,
+        "JavaScript": 68981,
+        "PowerShell": 13151,
+        "C++": 388
+      },
+      "stars": 1,
+      "pushedAt": "2026-10-12T21:24:34Z",
+      "latestRelease": {
+        "tag": "v0.3.1-beta",
+        "date": "2026-10-12T15:09:04Z",
+        "url": "https://github.com/AGames21/ACNG/releases/tag/v0.3.1-beta"
+      },
+      "topics": [
+        "assetto-corsa",
+        "beamng-drive",
+        "force-feedback",
+        "freeroam",
+        "lua",
+        "modding",
+        "telemetry",
+        "vehicle-physics"
+      ],
+      "url": "https://github.com/AGames21/ACNG"
+    },
+    "agames21/flow84": {
+      "fullName": "AGames21/FLOW84",
+      "description": "FLOW84 — a TI-84 Plus algebra CAS focused first on solving equations and showing every step.",
+      "language": null,
+      "languages": {},
+      "stars": 0,
+      "pushedAt": "2026-10-30T15:10:00Z",
+      "latestRelease": null,
+      "topics": [],
+      "url": "https://github.com/AGames21/FLOW84"
+    },
+    "agames21/opencode-mission-control": {
+      "fullName": "AGames21/OpenCode-Mission-Control",
+      "description": "A real-time mission control dashboard for OpenCode — visualize agents, subagents, tools, sessions, activity, and AI workflows in a futuristic desktop interface.",
+      "language": "TypeScript",
+      "languages": {
+        "TypeScript": 106031,
+        "CSS": 14716,
+        "JavaScript": 3661,
+        "Rust": 3481,
+        "PowerShell": 2148,
+        "Zig": 1805,
+        "HTML": 376
+      },
+      "stars": 0,
+      "pushedAt": "2026-09-11T17:02:58Z",
+      "latestRelease": {
+        "tag": "v0.1.8",
+        "date": "2026-09-11T17:10:50Z",
+        "url": "https://github.com/AGames21/OpenCode-Mission-Control/releases/tag/v0.1.8"
+      },
+      "topics": [],
+      "url": "https://github.com/AGames21/OpenCode-Mission-Control"
+    },
+    "agames21/moon-sweepers-web": {
+      "fullName": "AGames21/moon-sweepers-web",
+      "description": "Unofficial original 2D lunar cleaning and factory browser game for AG Arcade",
+      "language": "HTML",
+      "languages": {
+        "HTML": 58319,
+        "JavaScript": 6657
+      },
+      "stars": 0,
+      "pushedAt": "2026-11-05T13:53:10Z",
+      "latestRelease": null,
+      "topics": [],
+      "url": "https://github.com/AGames21/moon-sweepers-web"
+    },
+    "agames21/whoop-timer-ios": {
+      "fullName": "AGames21/whoop-timer-ios",
+      "description": "iPhone countdown and pulse timer for a connected WHOOP 5.0",
+      "language": "Swift",
+      "languages": {
+        "Swift": 45681
+      },
+      "stars": 0,
+      "pushedAt": "2026-11-20T20:36:50Z",
+      "latestRelease": {
+        "tag": "v0.4.1",
+        "date": "2026-11-20T20:36:50Z",
+        "url": "https://github.com/AGames21/whoop-timer-ios/releases/tag/v0.4.1"
+      },
+      "topics": [],
+      "url": "https://github.com/AGames21/whoop-timer-ios"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "name": "Aiden Grassinger",
+  "handle": "AGames21",
+  "headline": "Student builder in cybersecurity, infrastructure and engineering design",
+  "heroLine": "I build, break and fix real systems: a home server that runs my house's network, tuned 3D printers, CAD designs and the software that ties them together.",
+  "location": "Kansas City area, KS",
+  "seekingLine": "Looking for internships and programs in cybersecurity, IT infrastructure and engineering.",
+  "email": "grasssaid000@usd232.org",
+  "links": {
+    "github": "https://github.com/AGames21",
+    "linkedin": "https://www.linkedin.com/in/aiden-grassinger-a4728936b/",
+    "engineeringPortfolio": "https://sites.google.com/usd232.org/aidengrassinger/home"
+  },
+  "about": [
+    "I'm a high school student who learns by building things and then figuring out why they broke. Most of my time goes into my homelab, 3D printing and software projects. I want to work in cybersecurity or engineering.",
+    "I run my own home server. A Proxmox host runs a virtual OPNsense firewall that routes my house's network, plus a Debian container with a Docker stack of nearly 30 services. Keeping it running taught me Linux, networking, DNS, reverse proxies, monitoring and backups. In December 2026 I ran a security review on it and fixed the worst problems first.",
+    "In school I'm in the Engineering Design pathway. I model in Autodesk Fusion, test with real data and change one thing at a time. At home I tune my printers in Klipper, design functional parts and print cosplay armor.",
+    "Outside of tech I'm a lifeguard for the City of Shawnee and I swim competitively."
+  ],
+  "aiStatement": "I use AI coding assistants like Claude Code and Codex a lot, and I treat them as power tools. I decide what gets built and set the rules: read before changing, back up first, never touch systems I don't own. Then I review what they make and test it on real hardware. Projects where AI wrote a large share of the code or files are marked AI-assisted, and each one says what my part was.",
+  "interests": ["Cybersecurity", "Homelab & networking", "3D printing", "CAD & engineering design", "Game modding", "Lifeguarding & swimming"],
+  "education": [
+    {
+      "title": "High school, Engineering Design pathway",
+      "org": "USD 232 (Kansas)",
+      "when": "Current",
+      "details": [
+        "Engineering Design (currently enrolled): design briefs, decision matrices, Autodesk Fusion, prototyping and testing",
+        "AP Computer Science",
+        "Web Design at CTEC"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "title": "Lifeguard",
+      "org": "City of Shawnee",
+      "when": "",
+      "kind": "work",
+      "details": [
+        "Monitor pool areas and enforce safety procedures",
+        "Help visitors and explain pool rules clearly",
+        "Keep the facility clean and welcoming",
+        "Work as part of a team where reliability and attention to detail matter"
+      ]
+    },
+    {
+      "title": "Homelab operator (self-directed)",
+      "org": "Personal infrastructure",
+      "when": "Ongoing",
+      "kind": "independent",
+      "details": [
+        "Run a Proxmox host with an OPNsense firewall VM and a Docker host serving my household",
+        "Plan changes with backups and rollback steps, then verify and write down the result",
+        "Ran a read-only security review of my own systems and fixed the critical and high findings first"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "title": "Competitive swimming",
+      "org": "Mill Valley Swim Team; Blazers Club Swim Team",
+      "details": "Builds teamwork, discipline, time management and goal-setting."
+    }
+  ]
+}
