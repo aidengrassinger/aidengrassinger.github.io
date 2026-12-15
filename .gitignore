@@ -6,6 +6,8 @@ dist/
 # Local-only files: never commit
 .privacy-local.json
 obsidian-import-report.md
+# Unreviewed drafts (npm run new, import:obsidian): rename to .md to publish
+*.draft.md
 
 # Private review notes: never published
 private/

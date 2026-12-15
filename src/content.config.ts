@@ -49,7 +49,7 @@ const projects = defineCollection({
     // Include on the generated resume.
     resume: z.boolean().default(false),
     order: z.number().default(100),
-    // Drafts build locally with `npm run dev` but never ship.
+    // Drafts build locally with `npm run dev` but never ship. Name them *.draft.md so git ignores them too.
     draft: z.boolean().default(false),
   }),
 });

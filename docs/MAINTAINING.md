@@ -18,7 +18,7 @@ Everything on the site comes from a few plain files. Edit them, run `npm run bui
 npm run new -- "My Project" --category homelab --status in-progress
 ```
 
-This makes `src/content/projects/my-project.md` with `draft: true`. Fill in the fields, then set `draft: false`. Drafts show in `npm run dev` but never ship.
+This makes `src/content/projects/my-project.draft.md` with `draft: true`. Drafts show in `npm run dev`, never ship to the site, and git ignores `*.draft.md`, so they stay off the public repo too. When it's ready, set `draft: false` and rename it to `my-project.md`.
 
 Field rules (the build checks them):
 
@@ -52,7 +52,7 @@ Notes are **private by default**. To publish part of one:
    npm run import:obsidian -- --vault "D:/Obsidian Vault/AI VAULT"
    ```
 
-The importer only reads marked notes, only copies the marked block, strips wiki-links, embeds, tags and comments, never copies attachments, writes the entry as a **draft**, and runs the privacy scan. Its report goes to `obsidian-import-report.md` (gitignored). Review the draft, add a `role`, then set `draft: false`.
+The importer only reads marked notes, only copies the marked block, strips wiki-links, embeds and comments, never copies attachments, writes the entry as a **draft**, and runs the privacy scan. Its report goes to `obsidian-import-report.md` (gitignored). It writes `<slug>.draft.md` (gitignored) and never overwrites an existing file, so your edits are safe if you run it again. Review the draft, add a `role`, set `draft: false`, then rename it to `<slug>.md`.
 
 ## Resume
 

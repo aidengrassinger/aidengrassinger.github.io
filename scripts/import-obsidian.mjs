@@ -18,8 +18,9 @@
 //   (or set OBSIDIAN_VAULT). Add --dry to preview without writing.
 //
 // Every imported entry is written with `draft: true`, scanned by the privacy
-// rules, and listed in obsidian-import-report.md (gitignored). Review it, then
-// set `draft: false` yourself to publish.
+// rules, and listed in obsidian-import-report.md (gitignored). The file is named
+// <slug>.draft.md, which git ignores. Review it, set `draft: false` and rename it
+// to <slug>.md to publish.
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -78,7 +79,6 @@ function clean(md) {
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2') // [[note|label]] -> label
     .replace(/\[\[([^\]]+)\]\]/g, (_, n) => n.split('/').pop()) // [[note]] -> note
     .replace(/^> \[!(\w+)\][^\n]*\n?/gm, '') // callout headers
-    .replace(/(^|\s)#([\w/-]+)/g, '$1$2') // #tags -> plain words
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
@@ -104,10 +104,11 @@ for (const file of walk(vault)) {
   const tech = Array.isArray(fm.portfolio_tech) ? fm.portfolio_tech : fm.portfolio_tech ? [fm.portfolio_tech] : [];
   const started = /^\d{4}(-\d{2})?$/.test(fm.portfolio_started || '') ? fm.portfolio_started : new Date().toISOString().slice(0, 7);
   const body = clean(block[1]);
-  const out = join(ROOT, 'src/content/projects', `${slug}.md`);
-  if (existsSync(out)) {
-    const existing = readFileSync(out, 'utf8');
-    if (!/^draft:\s*true/m.test(existing)) { report.push(`- KEPT ${name}: ${slug}.md already exists and is published; edit it by hand`); continue; }
+  // *.draft.md is gitignored, so an unreviewed import can't reach the public repo.
+  const out = join(ROOT, 'src/content/projects', `${slug}.draft.md`);
+  if (existsSync(out) || existsSync(join(ROOT, 'src/content/projects', `${slug}.md`))) {
+    report.push(`- KEPT ${name}: ${slug} already exists; your edits are kept. Delete the file to re-import`);
+    continue;
   }
   const md = [
     '---',
@@ -128,7 +129,7 @@ for (const file of walk(vault)) {
   ].join('\n');
   if (!dry) writeFileSync(out, md);
   made++;
-  report.push(`- ${dry ? 'WOULD WRITE' : 'WROTE'} src/content/projects/${slug}.md  (from ${name}, draft)`);
+  report.push(`- ${dry ? 'WOULD WRITE' : 'WROTE'} src/content/projects/${slug}.draft.md  (from ${name}, draft)`);
 }
 
 writeFileSync(join(ROOT, 'obsidian-import-report.md'), report.join('\n') + '\n');

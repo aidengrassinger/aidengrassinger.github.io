@@ -15,8 +15,8 @@ if (!title) {
   process.exit(1);
 }
 const slug = title.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-');
-const file = join(ROOT, 'src/content/projects', `${slug}.md`);
-if (existsSync(file)) { console.error(`Already exists: ${file}`); process.exit(1); }
+const file = join(ROOT, 'src/content/projects', `${slug}.draft.md`); // gitignored until renamed
+if (existsSync(file) || existsSync(file.replace(/\.draft\.md$/, '.md'))) { console.error(`Already exists: ${file}`); process.exit(1); }
 const today = new Date().toISOString().slice(0, 10);
 
 writeFileSync(file, `---
@@ -49,4 +49,4 @@ What it is, who it's for, and what problem it solves.
 
 ## What's next
 `);
-console.log(`Created src/content/projects/${slug}.md (draft). Fill it in, then set draft: false.`);
+console.log(`Created src/content/projects/${slug}.draft.md (git ignores it). Fill it in, set draft: false, then rename it to ${slug}.md.`);

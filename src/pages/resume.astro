@@ -8,7 +8,8 @@ import { existsSync } from 'node:fs';
 const projects = (await getProjects()).filter((p) => p.data.resume);
 const order = ['cybersecurity', 'homelab', 'engineering', '3d-printing', 'software', 'game-dev', 'hardware'];
 projects.sort((a, b) => order.indexOf(a.data.category) - order.indexOf(b.data.category) || a.data.order - b.data.order);
-const site = new URL(url('/'), Astro.site).toString().replace(/^https?:\/\//, '').replace(/\/$/, '');
+const home = new URL(url('/'), Astro.site).href; // absolute, so the PDF link works off-site
+const site = home.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const hasPdf = existsSync('public/resume.pdf');
 ---
 <Base title="Resume" description={`Resume of ${profile.name}, generated from the verified projects on this site.`} bodyClass="resume-page">
@@ -36,7 +37,7 @@ const hasPdf = existsSync('public/resume.pdf');
           <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
           <li><a href={profile.links.linkedin}>linkedin.com/in/aiden-grassinger-a4728936b</a></li>
           <li><a href={profile.links.github}>github.com/{profile.handle}</a></li>
-          <li><a href={url('/')}>{site}</a></li>
+          <li><a href={home}>{site}</a></li>
         </ul>
       </header>
 
